@@ -841,7 +841,9 @@ mod tests {
         let january_total = january.iter().sum::<f64>();
         let first_day = january[..24].iter().sum::<f64>();
         let has_different_day = january
-            .chunks_exact(24)
+            .as_chunks::<24>()
+            .0
+            .iter()
             .map(|day| day.iter().sum::<f64>())
             .any(|day_total| (day_total - first_day).abs() > 1.0e-9);
 
@@ -889,7 +891,9 @@ mod tests {
         let annual_total = output.iter().sum::<f64>();
         let first_day = output[..24].iter().sum::<f64>();
         let has_different_day = output
-            .chunks_exact(24)
+            .as_chunks::<24>()
+            .0
+            .iter()
             .map(|day| day.iter().sum::<f64>())
             .any(|day_total| (day_total - first_day).abs() > 1.0e-9);
 
