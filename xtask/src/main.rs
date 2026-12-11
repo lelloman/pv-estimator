@@ -744,8 +744,7 @@ where
     let mut crossings = 0usize;
     let mut quantile_sets = 0usize;
 
-    for sample_index in 0..val.len() {
-        let y = &val.ys[sample_index];
+    for (sample_index, y) in val.ys.iter().enumerate() {
         for target in 0..TARGETS {
             let actual = y[target];
             let [mut q10, q50, mut q90] = predict(sample_index, target);
