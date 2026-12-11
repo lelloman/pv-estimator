@@ -1029,7 +1029,9 @@ checksum = "e20f57f9918e5bd7bc58c22cdd70a6afc7375d4dd9683af5f2b34bd3d2bba619"
 
 [[package]]
 name = "maruzzella"
-version = "0.1.2"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "18c6d78ba322fa7906e9e4729b967ee6305877f9b96010625d8c16de0f24ea6e"
 dependencies = [
  "glib",
  "gtk4",
@@ -1042,7 +1044,9 @@ dependencies = [
 
 [[package]]
 name = "maruzzella_api"
-version = "0.1.2"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b3a4f0808d82561f7e8d23eed0a623d0046dceac6ce6b1a325d9d6baf4d567d"
 dependencies = [
  "serde",
  "serde_json",
@@ -1050,7 +1054,9 @@ dependencies = [
 
 [[package]]
 name = "maruzzella_sdk"
-version = "0.1.2"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5eb5813cbdd70522b68d1bf96b4dfc339981a0f9f8cae537db3c28c0d52c5721"
 dependencies = [
  "gtk4",
  "maruzzella_api",

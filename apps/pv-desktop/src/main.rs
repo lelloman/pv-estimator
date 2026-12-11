@@ -228,6 +228,8 @@ fn light_theme() -> ThemeSpec {
             text_2: "#687482".to_string(),
             accent: "#2463a7".to_string(),
             accent_strong: "#174c82".to_string(),
+            // Empty: Maruzzella derives terminal colors from the palette's lightness.
+            terminal_ansi: Vec::new(),
         },
         ..ThemeSpec::default()
     }

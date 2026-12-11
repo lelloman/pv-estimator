@@ -21,9 +21,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Checkout Maruzzella
-        run: git clone --depth 1 https://github.com/lelloman/maruzzella.git ../maruzzella
-
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 

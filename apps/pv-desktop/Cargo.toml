@@ -10,5 +10,5 @@ workspace = true
 
 [dependencies]
 gtk = { package = "gtk4", version = "0.9" }
-maruzzella = { version = "0.1.2", path = "../../../maruzzella" }
+maruzzella = "0.2.0"
 pv-desktop-plugin = { path = "../../crates/pv-desktop-plugin", default-features = false }
