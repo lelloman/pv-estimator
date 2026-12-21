@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::OnceLock;
 
 use anyhow::{Context, Result, anyhow};
 use ndarray::Array2;
+use ort::environment::Environment;
 use ort::session::Session;
 use ort::value::TensorRef;
 use pv_core::simulation::ProductionProfile;
@@ -40,7 +42,7 @@ impl SourceModelEstimator {
             .iter()
             .map(|source| {
                 let bytes = embedded_onnx_bytes(&source.onnx_path)?;
-                let session = Session::builder()
+                let session = Session::builder(ort_environment()?)
                     .context("creating ONNX Runtime session builder")?
                     .with_intra_threads(1)
                     .map_err(|error| anyhow!(error.to_string()))?
@@ -66,7 +68,7 @@ impl SourceModelEstimator {
             .sources()
             .iter()
             .map(|source| {
-                let session = Session::builder()
+                let session = Session::builder(ort_environment()?)
                     .context("creating ONNX Runtime session builder")?
                     .with_intra_threads(1)
                     .map_err(|error| anyhow!(error.to_string()))?
@@ -149,6 +151,16 @@ impl SourceModelEstimator {
             normalized_targets: values[..shape.num_elements()].to_vec(),
         })
     }
+}
+
+/// ONNX Runtime allows only one environment per process, and ort refuses to
+/// build another even after the first is dropped, so every session shares one.
+fn ort_environment() -> Result<&'static Environment> {
+    static ENVIRONMENT: OnceLock<std::result::Result<Environment, String>> = OnceLock::new();
+    ENVIRONMENT
+        .get_or_init(|| ort::init().build().map_err(|error| error.to_string()))
+        .as_ref()
+        .map_err(|error| anyhow!("creating ONNX Runtime environment: {error}"))
 }
 
 fn embedded_onnx_bytes(path: &Path) -> Result<&'static [u8]> {
