@@ -178,6 +178,20 @@ cargo build -p pv-cli -p pv-tui
 target/debug/pv estimate --lat 40.4168 --lon=-3.7038 --format json
 ```
 
+The desktop app gets Maruzzella from crates.io, so the repository builds on its
+own. To try local Maruzzella changes, with its checkout next to this one, build
+with:
+
+```sh
+cargo run -p pv-desktop \
+  --config 'patch.crates-io.maruzzella.path="../maruzzella"' \
+  --config 'patch.crates-io.maruzzella_api.path="../maruzzella/maruzzella_api"' \
+  --config 'patch.crates-io.maruzzella_sdk.path="../maruzzella/maruzzella_sdk"'
+```
+
+The checkout's version must match the one required here (`0.2.x`). This rewrites
+`Cargo.lock`: restore it with `git checkout Cargo.lock` instead of committing it.
+
 Workspace layout:
 
 - `crates/pv-cli`: CLI package, installed as `pv`.
